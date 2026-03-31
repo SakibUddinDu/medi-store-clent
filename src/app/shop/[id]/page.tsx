@@ -1,15 +1,13 @@
-"use client";   
+
+import dynamic from "next/dynamic";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import MedicineCard from "@/components/shared/MedicineCard";
 import { Star, Minus, Plus, ShoppingCart, Heart, Share2, Shield, Truck, RotateCcw, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import Link from "next/link";
+import MedicineCard from "@/components/shared/MedicineCard";
+import { getShopMedicineById } from "@/services/medicine.service";
 
-const productImages = [
-  "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=600&fit=crop",
-];
+
 
 const reviews = [
   {
@@ -86,9 +84,13 @@ const relatedProducts = [
   },
 ];
 
-const MedicineDetails = () => {
-  const [selectedImage, setSelectedImage] = useState(0);
-  const [quantity, setQuantity] = useState(1);
+const MedicineDetails = async({params}) => {
+   const { id } = await params;
+  const product= await getShopMedicineById(id);
+  console.log("shop",product)
+
+  // const [selectedImage, setSelectedImage] = useState(0);
+  // const [quantity, setQuantity] = useState(1);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -97,9 +99,9 @@ const MedicineDetails = () => {
         <div className="bg-secondary/30 py-4">
           <div className="section-container">
             <nav className="flex items-center gap-2 text-sm text-muted-foreground animate-fade-in">
-              <a href="/" className="hover:text-primary transition-colors">Home</a>
+              <Link href="/" className="hover:text-primary transition-colors">Home</Link>
               <ChevronRight className="w-4 h-4" />
-              <a href="/shop" className="hover:text-primary transition-colors">Shop</a>
+              <Link href="/shop" className="hover:text-primary transition-colors">Shop</Link>
               <ChevronRight className="w-4 h-4" />
               <span className="text-foreground">Paracetamol 500mg</span>
             </nav>
@@ -114,7 +116,7 @@ const MedicineDetails = () => {
               {/* Main Image */}
               <div className="relative aspect-square rounded-2xl overflow-hidden bg-secondary/30 mb-4 group">
                 <img
-                  src={productImages[selectedImage]}
+                  src={product.imageUrl}
                   alt="Product"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
@@ -126,23 +128,21 @@ const MedicineDetails = () => {
 
               {/* Thumbnails */}
               <div className="flex gap-3">
-                {productImages.map((img, index) => (
+                {/* {productImages.map((img, index) => ( */}
                   <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 ${
-                      selectedImage === index
-                        ? 'border-primary'
-                        : 'border-transparent hover:border-border'
-                    }`}
+                    // key={index}
+                    // onClick={() => setSelectedImage(index)}
+                    className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 
+                     
+                    `}
                   >
                     <img
-                      src={img}
-                      alt={`Thumbnail ${index + 1}`}
+                      src={product.imageUrl}
+                      alt="Thumbnail 1"
                       className="w-full h-full object-cover"
                     />
                   </button>
-                ))}
+                {/* ))} */}
               </div>
             </div>
 
@@ -150,17 +150,17 @@ const MedicineDetails = () => {
             <div className="animate-fade-in-right">
               {/* Category */}
               <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                Pain Relief
+                {product.category}
               </span>
 
               {/* Title */}
               <h1 className="text-3xl lg:text-4xl font-display font-bold text-foreground mb-2">
-                Paracetamol 500mg Tablets
+                {product.name}
               </h1>
 
               {/* Manufacturer */}
               <p className="text-muted-foreground mb-4">
-                By <span className="text-primary font-medium">HealthCare Plus</span>
+                By <span className="text-primary font-medium">{product.manufacturer}</span>
               </p>
 
               {/* Rating */}
@@ -175,8 +175,8 @@ const MedicineDetails = () => {
                     />
                   ))}
                 </div>
-                <span className="text-foreground font-medium">4.8</span>
-                <span className="text-muted-foreground">(234 reviews)</span>
+                <span className="text-foreground font-medium">{product.rating}</span>
+                <span className="text-muted-foreground">({product.reviewCount} reviews)</span>
               </div>
 
               {/* Price */}
@@ -205,14 +205,14 @@ const MedicineDetails = () => {
                 <span className="text-sm font-medium text-foreground">Quantity:</span>
                 <div className="flex items-center gap-3 p-1 rounded-xl border border-border">
                   <button
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    // onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="w-10 h-10 rounded-lg flex items-center justify-center hover:bg-secondary transition-colors duration-200"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-12 text-center font-medium">{quantity}</span>
+                  <span className="w-12 text-center font-medium">0</span>
                   <button
-                    onClick={() => setQuantity(quantity + 1)}
+                    // onClick={() => setQuantity(quantity + 1)}
                     className="w-10 h-10 rounded-lg flex items-center justify-center hover:bg-secondary transition-colors duration-200"
                   >
                     <Plus className="w-4 h-4" />
@@ -277,7 +277,7 @@ const MedicineDetails = () => {
                 <h3 className="text-xl font-semibold text-foreground mb-4">Product Description</h3>
                 <div className="prose text-muted-foreground space-y-4">
                   <p>
-                    Paracetamol 500mg Tablets provide effective relief from mild to moderate pain and fever. Each tablet contains 500mg of paracetamol (acetaminophen), a trusted active ingredient used worldwide.
+                   {product.description}
                   </p>
                   <h4 className="text-foreground font-medium mt-6 mb-2">Key Benefits:</h4>
                   <ul className="list-disc list-inside space-y-2">
@@ -358,7 +358,7 @@ const MedicineDetails = () => {
                   className="animate-fade-in"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <MedicineCard {...product} />
+                  <MedicineCard key={product.id}{...product} />
                 </div>
               ))}
             </div>

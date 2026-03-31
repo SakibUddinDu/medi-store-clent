@@ -1,69 +1,79 @@
 
+// "use client";
+
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getMedicines } from "@/services/medicine.service";
 import MedicineCard from "../shared/MedicineCard";
 
-const bestSellers = [
-  {
-    id: "1",
-    name: "Paracetamol 500mg Tablets",
-    manufacturer: "HealthCare Plus",
-    price: 8.99,
-    originalPrice: 12.99,
-    rating: 4.8,
-    reviewCount: 234,
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop",
-    category: "Pain Relief",
-    inStock: true,
-  },
-  {
-    id: "2",
-    name: "Vitamin D3 1000 IU Softgels",
-    manufacturer: "NutriVit",
-    price: 15.49,
-    rating: 4.9,
-    reviewCount: 456,
-    image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop",
-    category: "Vitamins",
-    inStock: true,
-  },
-  {
-    id: "3",
-    name: "Omega-3 Fish Oil Capsules",
-    manufacturer: "OceanHealth",
-    price: 24.99,
-    originalPrice: 29.99,
-    rating: 4.7,
-    reviewCount: 189,
-    image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=400&fit=crop",
-    category: "Heart Health",
-    inStock: true,
-  },
-  {
-    id: "4",
-    name: "Multivitamin Daily Formula",
-    manufacturer: "VitaCore",
-    price: 19.99,
-    rating: 4.6,
-    reviewCount: 312,
-    image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&h=400&fit=crop",
-    category: "Vitamins",
-    inStock: true,
-  },
-  {
-    id: "5",
-    name: "Antihistamine Allergy Relief",
-    manufacturer: "AllerCare",
-    price: 11.99,
-    originalPrice: 14.99,
-    rating: 4.5,
-    reviewCount: 145,
-    image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop",
-    category: "Allergy",
-    inStock: false,
-  },
-];
+// const MedicineCard = dynamic(() => import("../shared/MedicineCard"), {
+//   ssr: false,
+// });
 
-const BestSellersSection = () => {
+// const bestSellers = [
+//   {
+//     id: "1",
+//     name: "Paracetamol 500mg Tablets",
+//     manufacturer: "HealthCare Plus",
+//     price: 8.99,
+//     originalPrice: 12.99,
+//     rating: 4.8,
+//     reviewCount: 234,
+//     image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop",
+//     category: "Pain Relief",
+//     inStock: true,
+//   },
+//   {
+//     id: "2",
+//     name: "Vitamin D3 1000 IU Softgels",
+//     manufacturer: "NutriVit",
+//     price: 15.49,
+//     rating: 4.9,
+//     reviewCount: 456,
+//     image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop",
+//     category: "Vitamins",
+//     inStock: true,
+//   },
+//   {
+//     id: "3",
+//     name: "Omega-3 Fish Oil Capsules",
+//     manufacturer: "OceanHealth",
+//     price: 24.99,
+//     originalPrice: 29.99,
+//     rating: 4.7,
+//     reviewCount: 189,
+//     image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=400&fit=crop",
+//     category: "Heart Health",
+//     inStock: true,
+//   },
+//   {
+//     id: "4",
+//     name: "Multivitamin Daily Formula",
+//     manufacturer: "VitaCore",
+//     price: 19.99,
+//     rating: 4.6,
+//     reviewCount: 312,
+//     image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&h=400&fit=crop",
+//     category: "Vitamins",
+//     inStock: true,
+//   },
+//   {
+//     id: "5",
+//     name: "Antihistamine Allergy Relief",
+//     manufacturer: "AllerCare",
+//     price: 11.99,
+//     originalPrice: 14.99,
+//     rating: 4.5,
+//     reviewCount: 145,
+//     image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop",
+//     category: "Allergy",
+//     inStock: false,
+//   },
+// ];
+
+const BestSellersSection =async () => {
+  const bestSellers = await getMedicines()
+  console.log("best",bestSellers)
   return (
     <section className="py-16 lg:py-24">
       <div className="section-container">
