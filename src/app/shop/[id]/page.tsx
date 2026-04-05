@@ -7,8 +7,6 @@ import Link from "next/link";
 import MedicineCard from "@/components/shared/MedicineCard";
 import { getShopMedicineById } from "@/services/medicine.service";
 
-
-
 const reviews = [
   {
     id: 1,
@@ -37,60 +35,63 @@ const reviews = [
 ];
 
 const relatedProducts = [
-  {
-    id: "2",
-    name: "Vitamin D3 1000 IU Softgels",
-    manufacturer: "NutriVit",
-    price: 15.49,
-    rating: 4.9,
-    reviewCount: 456,
-    image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&h=400&fit=crop",
-    category: "Vitamins",
-    inStock: true,
+ {
+    "id": "9f298429-edbf-474c-8fb1-55f1284e2686",
+    "name": "Cetirizine 10mg",
+    "description": "Relief from allergic symptoms like sneezing and itching",
+    "price": "8.5",
+    "stock": 300,
+    "manufacturer": "AllerCare Pharma",
+    "imageUrl": "https://res.cloudinary.com/dzweq8hvi/image/upload/v1771336528/medicines/jjyslvtlc99cq6soovjn.avif",
+    "categoryId": "b9069f1f-7344-467b-8eee-bd5ea46eef3f",
+    "sellerId": "kqxpNNK4YFLX7dlyicrIYrXYX4BnJShu",
+    "createdAt": "2026-02-17T13:55:29.190Z",
+    "updatedAt": "2026-02-17T13:55:29.190Z"
   },
   {
-    id: "3",
-    name: "Omega-3 Fish Oil Capsules",
-    manufacturer: "OceanHealth",
-    price: 24.99,
-    originalPrice: 29.99,
-    rating: 4.7,
-    reviewCount: 189,
-    image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=400&fit=crop",
-    category: "Heart Health",
-    inStock: true,
+    "id": "dfeee9f9-8496-455a-95db-a1660a3754c8",
+    "name": "Calcium + Vitamin D3",
+    "description": "Supports bone strength and density",
+    "price": "14",
+    "stock": 220,
+    "manufacturer": "BoneStrong Labs",
+    "imageUrl": "https://res.cloudinary.com/dzweq8hvi/image/upload/v1771336528/medicines/n7wc1vdlxeadzld1b8xs.avif",
+    "categoryId": "7acf7f22-b4f8-4660-93a7-061ba6633809",
+    "sellerId": "kqxpNNK4YFLX7dlyicrIYrXYX4BnJShu",
+    "createdAt": "2026-02-17T13:55:29.207Z",
+    "updatedAt": "2026-02-17T13:55:29.207Z"
   },
   {
-    id: "4",
-    name: "Multivitamin Daily Formula",
-    manufacturer: "VitaCore",
-    price: 19.99,
-    rating: 4.6,
-    reviewCount: 312,
-    image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&h=400&fit=crop",
-    category: "Vitamins",
-    inStock: true,
+    "id": "efcd4c62-58fd-4697-93f9-62e53fae30d5",
+    "name": "Pantoprazole 40mg",
+    "description": "Reduces stomach acid and relieves acidity",
+    "price": "18",
+    "stock": 180,
+    "manufacturer": "GastroMed",
+    "imageUrl": "https://res.cloudinary.com/dzweq8hvi/image/upload/v1771336528/medicines/mxhkspgn8bis2fhntb1y.avif",
+    "categoryId": "e132dc7b-5f89-4246-bf68-384c9fc95aa1",
+    "sellerId": "kqxpNNK4YFLX7dlyicrIYrXYX4BnJShu",
+    "createdAt": "2026-02-17T13:55:29.214Z",
+    "updatedAt": "2026-02-17T13:55:29.214Z"
   },
   {
-    id: "6",
-    name: "Probiotic 50 Billion CFU",
-    manufacturer: "GutHealth Pro",
-    price: 32.99,
-    rating: 4.8,
-    reviewCount: 278,
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop",
-    category: "Digestive Health",
-    inStock: true,
+    "id": "050f75bc-8c43-49e9-a3f6-9532b325f854",
+    "name": "Paracetamol 500mg",
+    "description": "Effective for fever and mild pain relief",
+    "price": "10",
+    "stock": 400,
+    "manufacturer": "FeverCare Pharma",
+    "imageUrl": "https://res.cloudinary.com/dzweq8hvi/image/upload/v1771336527/medicines/jfyelvgjpffbjt40deer.avif",
+    "categoryId": "6094bf9d-9a45-4054-b3e0-97a6bafbc5cd",
+    "sellerId": "kqxpNNK4YFLX7dlyicrIYrXYX4BnJShu",
+    "createdAt": "2026-02-17T13:55:29.218Z",
+    "updatedAt": "2026-02-17T13:55:29.218Z"
   },
 ];
 
 const MedicineDetails = async({params}) => {
-   const { id } = await params;
+  const { id } = await params;
   const product= await getShopMedicineById(id);
-  console.log("shop",product)
-
-  // const [selectedImage, setSelectedImage] = useState(0);
-  // const [quantity, setQuantity] = useState(1);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -103,7 +104,7 @@ const MedicineDetails = async({params}) => {
               <ChevronRight className="w-4 h-4" />
               <Link href="/shop" className="hover:text-primary transition-colors">Shop</Link>
               <ChevronRight className="w-4 h-4" />
-              <span className="text-foreground">Paracetamol 500mg</span>
+              <span className="text-foreground">{product.name}</span>
             </nav>
           </div>
         </div>
@@ -358,7 +359,7 @@ const MedicineDetails = async({params}) => {
                   className="animate-fade-in"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <MedicineCard key={product.id}{...product} />
+                  <MedicineCard key={product.id} {...product} />
                 </div>
               ))}
             </div>

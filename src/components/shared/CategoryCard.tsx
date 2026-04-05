@@ -1,5 +1,6 @@
 import { LucideIcon } from "lucide-react";
 import { Shield, Sparkles, Droplets, Thermometer, Stethoscope, Leaf, Baby, Eye, Bone,Brain, Heart, Pill  } from "lucide-react";
+import Link from "next/link";
 
 interface CategoryCardProps {
   name: string;
@@ -81,8 +82,8 @@ const CategoryCard = ({ name, icon: Icon, productCount, href }: CategoryCardProp
   
   Icon = iconMap[name] || Pill; // Fallback to Pill icon if not found
   return (
-    <a
-      href={href}
+    <Link
+      href={`/shop?category=${name}`}
       className="group card-elegant p-6 flex flex-col items-center text-center"
     >
       {/* Icon Container */}
@@ -99,7 +100,7 @@ const CategoryCard = ({ name, icon: Icon, productCount, href }: CategoryCardProp
       <p className="text-sm text-muted-foreground">
         {productCount} Products
       </p>
-    </a>
+    </Link>
   );
 };
 

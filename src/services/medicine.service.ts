@@ -9,7 +9,6 @@ export async function getMedicines() {
         if (!res.ok) {
             throw new Error('Failed to fetch medicines');
         }
-        console.log(res)
         return res.json();
     } catch (error) {
         console.error('Error fetching medicines:', error);

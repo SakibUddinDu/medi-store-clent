@@ -3,6 +3,7 @@
 import { Shield, Sparkles, Droplets, Thermometer, Stethoscope, Leaf, Baby, Eye, Bone,Brain, Heart, Pill  } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog";
 import { getCategories } from "@/services/medicine.service";
+import Link from "next/link";
 
 interface Category {
   name: string;
@@ -47,9 +48,9 @@ const CategoriesDialog = async({ children }: CategoriesDialogProps) => {
           {categories?.map((category: Category, index: number) => {
             const Icon = ICONS[category.icon as keyof typeof ICONS] ?? Pill;
             return (
-            <a
+            <Link
               key={category.name}
-              href={`/shop?category=${category.name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`}
+              href={`/shop?category=${category.name}`}
               className="group p-4 rounded-xl border border-border hover:border-primary/50 hover:shadow-lg transition-all duration-300 animate-fade-in"
               style={{ animationDelay: `${index * 50}ms` }}
             >
@@ -58,7 +59,7 @@ const CategoriesDialog = async({ children }: CategoriesDialogProps) => {
               </div>
               <p className="font-medium text-foreground group-hover:text-primary transition-colors">{category.name}</p>
               <p className="text-sm text-muted-foreground">{category.count} 10 products</p>
-            </a>
+            </Link>
           )})}
         </div>
       </DialogContent>

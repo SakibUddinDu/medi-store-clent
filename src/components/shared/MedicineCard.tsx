@@ -20,16 +20,14 @@ const MedicineCard = ({
   name,
   manufacturer,
   price,
-  originalPrice,
   rating,
   reviewCount,
   imageUrl,
   category,
   stock,
 }: MedicineCardProps) => {
-  const discount = originalPrice
-    ? Math.round(((originalPrice - price) / originalPrice) * 100)
-    : 0;
+
+
   
   return (
     <Link href={`/shop/${id}`}>
@@ -45,11 +43,6 @@ const MedicineCard = ({
 
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2">
-            {discount > 0 && (
-              <span className="px-2.5 py-1 rounded-full text-xs font-semibold gradient-primary text-primary-foreground animate-scale-in">
-                -{discount}%
-              </span>
-            )}
             {stock <= 0 && (
               <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-destructive text-destructive-foreground">
                 Out of Stock
@@ -112,14 +105,9 @@ const MedicineCard = ({
 
           {/* Price */}
           <div className="flex items-center gap-2">
-            {/* <span className="text-lg font-bold text-foreground">
-            ${price.toFixed(2)}
-          </span> */}
-            {originalPrice && (
-              <span className="text-sm text-muted-foreground line-through">
-                ${originalPrice.toFixed(2)}
-              </span>
-            )}
+            <span className="text-lg font-bold text-foreground">
+              ${price}
+            </span>
           </div>
         </div>
       </div>
